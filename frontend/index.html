@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="StockSense helps independent retailers make clearer, budget-aware inventory decisions."
+    />
+    <title>StockSense | Inventory decision support</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-container">
+        <a class="brand" href="#top" aria-label="StockSense home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>StockSense</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-navigation"
+        >
+          <span class="sr-only">Open navigation</span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+
+        <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
+          <a href="#platform">Platform</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#about">About</a>
+          <button class="nav-mobile-auth" type="button" data-auth-mode="login">
+            Log in
+          </button>
+          <button class="nav-mobile-auth" type="button" data-auth-mode="register">
+            Get started
+          </button>
+          <span class="nav-mobile-auth" id="mobile-account-status" hidden></span>
+          <button
+            class="nav-mobile-auth"
+            type="button"
+            data-auth-signout
+            hidden
+          >
+            Sign out
+          </button>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="text-button" type="button" data-auth-mode="login">Log in</button>
+          <button class="button button-small" type="button" data-auth-mode="register">
+            Get started
+          </button>
+          <span class="account-status" id="account-status" hidden></span>
+          <button class="text-button" type="button" data-auth-signout hidden>
+            Sign out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Inventory decision support</p>
+            <h1>Buy with confidence. Protect your margin.</h1>
+            <p class="hero-lead">
+              StockSense turns sales and inventory information into clear purchasing
+              priorities, so independent retailers know what to reorder, how much to buy,
+              and why.
+            </p>
+            <div class="hero-actions">
+              <button class="button" type="button" data-auth-mode="register">
+                Create an account
+              </button>
+              <a class="button button-secondary" href="#platform">Explore the platform</a>
+            </div>
+          </div>
+
+          <div class="dashboard-preview" aria-label="Example StockSense recommendation summary">
+            <div class="preview-header">
+              <div>
+                <p class="preview-label">Purchasing overview</p>
+                <h2>Weekly priorities</h2>
+              </div>
+              <span class="status-badge">Ready</span>
+            </div>
+            <div class="budget-row">
+              <div>
+                <span>Available budget</span>
+                <strong>$8,500</strong>
+              </div>
+              <div>
+                <span>Recommended</span>
+                <strong>$7,840</strong>
+              </div>
+            </div>
+            <div class="recommendation-list">
+              <article class="recommendation">
+                <div class="product-code">01</div>
+                <div class="product-details">
+                  <strong>Everyday linen shirt</strong>
+                  <span>High demand · 12 units remaining</span>
+                </div>
+                <div class="product-action">
+                  <strong>24</strong>
+                  <span>recommended</span>
+                </div>
+              </article>
+              <article class="recommendation">
+                <div class="product-code">02</div>
+                <div class="product-details">
+                  <strong>Sculpted tote</strong>
+                  <span>Strong margin · 9 units remaining</span>
+                </div>
+                <div class="product-action">
+                  <strong>18</strong>
+                  <span>recommended</span>
+                </div>
+              </article>
+              <article class="recommendation">
+                <div class="product-code">03</div>
+                <div class="product-details">
+                  <strong>Classic denim</strong>
+                  <span>Steady sales · 16 units remaining</span>
+                </div>
+                <div class="product-action">
+                  <strong>12</strong>
+                  <span>recommended</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="platform-section" id="platform">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">A focused view of your inventory</p>
+            <h2>Make the next purchasing decision with context.</h2>
+          </div>
+
+          <div class="platform-grid" id="capabilities">
+            <article>
+              <span class="section-number">01</span>
+              <h3>Know what to reorder</h3>
+              <p>
+                See the products that need attention based on demand, available stock,
+                and sales activity.
+              </p>
+            </article>
+            <article>
+              <span class="section-number">02</span>
+              <h3>Plan within your budget</h3>
+              <p>
+                Compare purchase recommendations against a purchasing limit and
+                understand the tradeoffs.
+              </p>
+            </article>
+            <article>
+              <span class="section-number">03</span>
+              <h3>Understand every priority</h3>
+              <p>
+                Follow clear reasons behind recommendations instead of relying on opaque
+                rankings or forecasts.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section" id="about">
+        <div class="container about-grid">
+          <p class="eyebrow">Built for independent retailers</p>
+          <div>
+            <h2>Useful inventory insight should be understandable.</h2>
+            <p>
+              StockSense is being designed as a practical decision-support platform for
+              boutique and specialty retailers. It will bring inventory, sales, budget,
+              and supplier information into one clear workflow.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="#top">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>StockSense</span>
+          </a>
+          <p>Inventory decisions, made clear.</p>
+        </div>
+        <p class="copyright">&copy; <span id="current-year"></span> StockSense</p>
+      </div>
+    </footer>
+
+    <dialog class="auth-dialog" id="auth-dialog">
+      <form method="dialog" class="auth-panel" id="auth-form">
+        <div class="auth-header">
+          <div>
+            <p class="eyebrow" id="auth-eyebrow">StockSense account</p>
+            <h2 id="auth-title">Log in</h2>
+          </div>
+          <button class="close-button" type="button" aria-label="Close" data-close-dialog>
+            &times;
+          </button>
+        </div>
+        <p class="auth-message" id="auth-message" role="status" aria-live="polite">
+          Use your email address and password to continue.
+        </p>
+        <label>
+          Email address
+          <input
+            type="email"
+            name="email"
+            autocomplete="email"
+            placeholder="you@store.com"
+            required
+          />
+        </label>
+        <label>
+          Password
+          <input
+            type="password"
+            name="password"
+            autocomplete="current-password"
+            placeholder="Password"
+            required
+          />
+        </label>
+        <button class="button auth-submit" type="submit" id="auth-submit">Continue</button>
+        <button class="auth-link" type="button" id="password-reset">
+          Forgot your password?
+        </button>
+      </form>
+    </dialog>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
