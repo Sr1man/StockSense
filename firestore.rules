@@ -41,25 +41,41 @@ service cloud.firestore {
         && request.auth.uid == userId
         && request.resource.data.uid == resource.data.uid
         && request.resource.data.businessId == resource.data.businessId
-        && request.resource.data.createdAt == resource.data.createdAt;
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.email is string
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() > 0;
       allow delete: if false;
     }
 
     match /businesses/{businessId} {
-      allow read: if isBusinessMember(businessId);
+      allow read: if isBusinessMember(businessId)
+        || (signedIn() && resource.data.ownerUserId == request.auth.uid);
       allow create: if validBusinessCreate();
       allow update: if isOwner(businessId)
         && request.resource.data.ownerUserId == resource.data.ownerUserId
-        && request.resource.data.createdAt == resource.data.createdAt;
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.type is string
+        && request.resource.data.type.size() > 0
+        && request.resource.data.contactEmail is string
+        && request.resource.data.customType is string;
       allow delete: if false;
 
       match /members/{userId} {
-        allow read: if isBusinessMember(businessId);
+        allow read: if isBusinessMember(businessId)
+          || (signedIn()
+            && request.auth.uid == userId
+            && get(/databases/$(database)/documents/businesses/$(businessId)).data.ownerUserId == request.auth.uid);
         allow create: if signedIn()
           && request.auth.uid == userId
-          && isOwner(businessId)
+          && get(/databases/$(database)/documents/businesses/$(businessId)).data.ownerUserId == request.auth.uid
           && request.resource.data.uid == userId
-          && request.resource.data.role == "owner";
+          && request.resource.data.role == "owner"
+          && request.resource.data.email is string
+          && request.resource.data.displayName is string
+          && request.resource.data.joinedAt is timestamp;
         allow update: if isOwner(businessId)
           && request.resource.data.uid == resource.data.uid
           && request.resource.data.joinedAt == resource.data.joinedAt;

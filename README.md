@@ -149,10 +149,43 @@ firebase emulators:start --only firestore,auth
 
 1. Start the frontend.
 2. Select **Get started**.
-3. Enter display name, business name, business type, email, and password.
+3. Enter first name, last name, business name, business type, email, password,
+   and confirm the password.
 4. Submit and check for account-created and verification-email feedback.
 5. Open the verification email and verify the address.
 6. Use **Log in** with the same credentials.
 7. Confirm the dashboard shows the user and business profile.
 8. Log out and confirm the public page returns.
 9. Test password reset through **Forgot your password?**.
+
+When **Other** is selected for business type, enter a custom business type before
+submission.
+
+Open **Settings** after login to test account name, email, password, and business
+profile updates. Sensitive email and password changes require the current password
+for Firebase reauthentication.
+
+## Registration data repair
+
+Registration uses the authenticated Firebase UID as the business document ID:
+`businesses/{uid}`. It creates the business first, then writes the user profile and
+owner membership atomically. This prevents a retry from creating duplicate
+businesses.
+
+If a previous registration created the business but stopped before writing the
+remaining profile records, login attempts to repair the missing user profile and
+owner membership. Passwords are never written to Firestore.
+
+## Main application dashboard
+
+The authenticated application includes a responsive sidebar, top navigation,
+business name, account menu, logout action, and overview page.
+
+The Overview page reads real Firestore counts and totals for the signed-in user's
+business. It displays product, inventory, sales, purchase-order, budget, and
+recommendation information where those records exist. Empty collections display
+empty states rather than sample data.
+
+Inventory, Sales & Analytics, Forecasting, Smart Purchasing, Budget Intelligence,
+Suppliers, Reports, and Settings display a "future phase" state. They do not
+contain fake functionality.

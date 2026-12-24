@@ -65,32 +65,274 @@
     </header>
 
     <main id="top">
-      <section class="dashboard" id="application-dashboard" hidden>
-        <div class="container">
-          <div class="dashboard-heading">
-            <div>
-              <p class="eyebrow">Authenticated dashboard</p>
-              <h1>StockSense</h1>
+      <section class="application-shell" id="application-dashboard" hidden>
+        <aside class="app-sidebar" id="app-sidebar">
+          <a class="app-brand" href="#top" aria-label="StockSense overview">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>StockSense</span>
+          </a>
+          <nav class="app-navigation" aria-label="Application navigation">
+            <button class="app-nav-item is-active" type="button" data-app-page="overview" data-app-title="Overview">
+              Overview
+            </button>
+            <button class="app-nav-item" type="button" data-app-page="inventory" data-app-title="Inventory">
+              Inventory
+            </button>
+            <button class="app-nav-item" type="button" data-app-page="sales" data-app-title="Sales &amp; Analytics">
+              Sales &amp; Analytics
+            </button>
+            <button class="app-nav-item" type="button" data-app-page="forecasting" data-app-title="Forecasting">
+              Forecasting
+            </button>
+            <button class="app-nav-item" type="button" data-app-page="purchasing" data-app-title="Smart Purchasing">
+              Smart Purchasing
+            </button>
+            <button class="app-nav-item" type="button" data-app-page="budget" data-app-title="Budget Intelligence">
+              Budget Intelligence
+            </button>
+            <button class="app-nav-item" type="button" data-app-page="suppliers" data-app-title="Suppliers">
+              Suppliers
+            </button>
+            <button class="app-nav-item" type="button" data-app-page="reports" data-app-title="Reports">
+              Reports
+            </button>
+            <button class="app-nav-item" type="button" data-app-page="settings" data-app-title="Settings">
+              Settings
+            </button>
+          </nav>
+        </aside>
+
+        <div class="app-workspace">
+          <header class="app-topbar">
+            <div class="app-topbar-left">
+              <button class="mobile-sidebar-toggle" type="button" id="mobile-sidebar-toggle" aria-expanded="false" aria-controls="app-sidebar">
+                <span class="sr-only">Open navigation</span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+              </button>
+              <div>
+                <p class="app-business-name" id="dashboard-business-name">Loading business…</p>
+                <h1 id="app-page-title">Overview</h1>
+              </div>
             </div>
-            <button class="text-button" type="button" data-auth-signout>Sign out</button>
-          </div>
-          <div class="dashboard-cards">
-            <article class="dashboard-card">
-              <p class="preview-label">Signed in as</p>
-              <strong id="dashboard-user-name">Loading…</strong>
-              <span id="dashboard-user-email"></span>
-            </article>
-            <article class="dashboard-card">
-              <p class="preview-label">Business</p>
-              <strong id="dashboard-business-name">Loading…</strong>
-              <span id="dashboard-business-type"></span>
-            </article>
-            <article class="dashboard-card">
-              <p class="preview-label">Email verification</p>
-              <strong id="dashboard-verification">Checking…</strong>
-              <button class="auth-link" type="button" id="resend-verification">Resend verification email</button>
-            </article>
-          </div>
+            <div class="account-menu">
+              <button class="account-menu-button" type="button" id="account-menu-button" aria-expanded="false">
+                <span class="account-avatar" id="dashboard-avatar" aria-hidden="true">S</span>
+                <span>
+                  <strong id="dashboard-user-name">Loading…</strong>
+                  <small id="dashboard-user-email"></small>
+                </span>
+              </button>
+              <div class="account-menu-panel" id="account-menu-panel" hidden>
+                <p id="dashboard-verification">Checking verification…</p>
+                <button class="account-menu-action" type="button" id="resend-verification">Resend verification email</button>
+                <button class="account-menu-action" type="button" data-auth-signout>Sign out</button>
+              </div>
+            </div>
+          </header>
+
+          <main class="app-content">
+            <section class="app-page" id="overview-page" data-app-view="overview">
+              <div class="overview-heading">
+                <div>
+                  <p class="overview-eyebrow">Business overview</p>
+                  <h2 id="dashboard-welcome">Welcome</h2>
+                </div>
+                <span class="verification-badge" id="dashboard-verification-badge">Verification status</span>
+              </div>
+
+              <div class="metric-grid" aria-label="Business summary">
+                <article class="metric-card">
+                  <p>Products</p>
+                  <strong id="metric-products">—</strong>
+                  <span>Recorded products</span>
+                </article>
+                <article class="metric-card">
+                  <p>Inventory units</p>
+                  <strong id="metric-inventory">—</strong>
+                  <span>Across recorded inventory</span>
+                </article>
+                <article class="metric-card">
+                  <p>Sales revenue</p>
+                  <strong id="metric-sales">$0</strong>
+                  <span>Across recorded sales</span>
+                </article>
+                <article class="metric-card">
+                  <p>Purchase orders</p>
+                  <strong id="metric-orders">—</strong>
+                  <span>Recorded orders</span>
+                </article>
+              </div>
+
+              <div class="overview-grid">
+                <section class="app-panel" aria-labelledby="recent-sales-heading">
+                  <div class="panel-heading">
+                    <div>
+                      <p class="panel-eyebrow">Sales</p>
+                      <h3 id="recent-sales-heading">Recent sales</h3>
+                    </div>
+                  </div>
+                  <div class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Date</th>
+                          <th>Reference</th>
+                          <th class="align-right">Total</th>
+                        </tr>
+                      </thead>
+                      <tbody id="recent-sales-body">
+                        <tr>
+                          <td colspan="3" class="table-empty">Loading sales…</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+
+                <section class="app-panel" aria-labelledby="budget-heading">
+                  <div class="panel-heading">
+                    <div>
+                      <p class="panel-eyebrow">Budget</p>
+                      <h3 id="budget-heading">Purchasing budget</h3>
+                    </div>
+                  </div>
+                  <div class="budget-summary">
+                    <span>Recorded budget</span>
+                    <strong id="metric-budget">$0</strong>
+                  </div>
+                  <div class="recommendation-summary">
+                    <div>
+                      <span>Recommendations</span>
+                      <strong id="metric-recommendations">—</strong>
+                    </div>
+                    <p id="recommendation-state">Loading recommendation data…</p>
+                  </div>
+                </section>
+              </div>
+            </section>
+
+            <section class="app-page coming-soon-page" id="coming-soon-page" data-app-view="coming-soon" hidden>
+              <div class="coming-soon-state">
+                <p class="overview-eyebrow">Future phase</p>
+                <h2 id="coming-soon-title">Page unavailable</h2>
+                <p>This section is not implemented yet. StockSense will add it in a future development phase.</p>
+                <button class="button button-secondary" type="button" data-return-overview>Return to Overview</button>
+              </div>
+            </section>
+
+            <section class="app-page settings-page" id="settings-page" data-app-view="settings" hidden>
+              <div class="settings-heading">
+                <div>
+                  <p class="overview-eyebrow">Account &amp; business</p>
+                  <h2>Settings</h2>
+                </div>
+              </div>
+
+              <div class="settings-grid">
+                <section class="app-panel settings-panel" aria-labelledby="my-account-heading">
+                  <div class="panel-heading">
+                    <div>
+                      <p class="panel-eyebrow">Personal information</p>
+                      <h3 id="my-account-heading">My Account</h3>
+                    </div>
+                  </div>
+                  <form id="account-name-form" class="settings-form">
+                    <div class="settings-field-grid">
+                      <label>
+                        First name
+                        <input type="text" name="firstName" autocomplete="given-name" required />
+                      </label>
+                      <label>
+                        Last name
+                        <input type="text" name="lastName" autocomplete="family-name" required />
+                      </label>
+                    </div>
+                    <button class="button" type="submit">Save name</button>
+                    <p class="form-status" id="account-name-status" role="status"></p>
+                  </form>
+
+                  <form id="account-email-form" class="settings-form">
+                    <label>
+                      Email address
+                      <input type="email" name="email" autocomplete="email" required />
+                    </label>
+                    <label>
+                      Current password
+                      <div class="password-control">
+                        <input type="password" name="currentPassword" autocomplete="current-password" required />
+                        <button type="button" class="password-toggle" data-password-toggle>Show</button>
+                      </div>
+                    </label>
+                    <button class="button" type="submit">Update email</button>
+                    <p class="form-status" id="account-email-status" role="status"></p>
+                  </form>
+
+                  <form id="account-password-form" class="settings-form">
+                    <label>
+                      Current password
+                      <div class="password-control">
+                        <input type="password" name="currentPassword" autocomplete="current-password" required />
+                        <button type="button" class="password-toggle" data-password-toggle>Show</button>
+                      </div>
+                    </label>
+                    <label>
+                      New password
+                      <div class="password-control">
+                        <input type="password" name="newPassword" autocomplete="new-password" minlength="6" required />
+                        <button type="button" class="password-toggle" data-password-toggle>Show</button>
+                      </div>
+                    </label>
+                    <p class="password-requirements">Firebase password requirement: at least 6 characters.</p>
+                    <button class="button" type="submit">Change password</button>
+                    <p class="form-status" id="account-password-status" role="status"></p>
+                  </form>
+                </section>
+
+                <section class="app-panel settings-panel" aria-labelledby="business-profile-heading">
+                  <div class="panel-heading">
+                    <div>
+                      <p class="panel-eyebrow">Retail business</p>
+                      <h3 id="business-profile-heading">Business Profile</h3>
+                    </div>
+                  </div>
+                  <form id="business-profile-form" class="settings-form">
+                    <label>
+                      Business name
+                      <input type="text" name="businessName" autocomplete="organization" required />
+                    </label>
+                    <label>
+                      Business type
+                      <select name="businessType" id="settings-business-type" required>
+                        <option value="">Select a business type</option>
+                        <option value="Clothing & Apparel">Clothing &amp; Apparel</option>
+                        <option value="Shoes & Footwear">Shoes &amp; Footwear</option>
+                        <option value="Beauty & Cosmetics">Beauty &amp; Cosmetics</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Grocery & Convenience">Grocery &amp; Convenience</option>
+                        <option value="Home & Furniture">Home &amp; Furniture</option>
+                        <option value="Sporting Goods">Sporting Goods</option>
+                        <option value="Jewelry & Accessories">Jewelry &amp; Accessories</option>
+                        <option value="General Retail">General Retail</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </label>
+                    <label id="settings-custom-business-type-field" hidden>
+                      Custom business type
+                      <input type="text" name="customBusinessType" />
+                    </label>
+                    <label>
+                      Business contact email
+                      <input type="email" name="contactEmail" autocomplete="email" required />
+                    </label>
+                    <button class="button" type="submit" id="business-profile-save">Save business</button>
+                    <p class="form-status" id="business-profile-status" role="status"></p>
+                  </form>
+                </section>
+              </div>
+            </section>
+          </main>
         </div>
       </section>
       <section class="hero" id="public-home">
@@ -246,15 +488,16 @@
         <p class="auth-message" id="auth-message" role="status" aria-live="polite">
           Use your email address and password to continue.
         </p>
-        <label id="display-name-field" hidden>
-          Display name
-          <input
-            type="text"
-            name="displayName"
-            autocomplete="name"
-            placeholder="Jordan Lee"
-          />
-        </label>
+        <div id="display-name-field" class="registration-name-grid" hidden>
+          <label>
+            First name
+            <input type="text" name="firstName" autocomplete="given-name" placeholder="Jordan" required />
+          </label>
+          <label>
+            Last name
+            <input type="text" name="lastName" autocomplete="family-name" placeholder="Lee" required />
+          </label>
+        </div>
         <label id="business-name-field" hidden>
           Business name
           <input
@@ -266,12 +509,23 @@
         </label>
         <label id="business-type-field" hidden>
           Business type
-          <select name="businessType">
-            <option value="Apparel boutique">Apparel boutique</option>
-            <option value="Specialty retail">Specialty retail</option>
-            <option value="Home goods">Home goods</option>
-            <option value="Other independent retail">Other independent retail</option>
+          <select name="businessType" id="registration-business-type" required>
+            <option value="">Select a business type</option>
+            <option value="Clothing & Apparel">Clothing &amp; Apparel</option>
+            <option value="Shoes & Footwear">Shoes &amp; Footwear</option>
+            <option value="Beauty & Cosmetics">Beauty &amp; Cosmetics</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Grocery & Convenience">Grocery &amp; Convenience</option>
+            <option value="Home & Furniture">Home &amp; Furniture</option>
+            <option value="Sporting Goods">Sporting Goods</option>
+            <option value="Jewelry & Accessories">Jewelry &amp; Accessories</option>
+            <option value="General Retail">General Retail</option>
+            <option value="Other">Other</option>
           </select>
+        </label>
+        <label id="custom-business-type-field" hidden>
+          Custom business type
+          <input type="text" name="customBusinessType" placeholder="Describe your business" />
         </label>
         <label>
           Email address
@@ -285,14 +539,29 @@
         </label>
         <label>
           Password
-          <input
-            type="password"
-            name="password"
-            autocomplete="current-password"
-            placeholder="Password"
-            required
-          />
+          <div class="password-control">
+            <input
+              type="password"
+              name="password"
+              autocomplete="current-password"
+              placeholder="Password"
+              minlength="6"
+              required
+            />
+            <button type="button" class="password-toggle" data-password-toggle>Show</button>
+          </div>
         </label>
+        <label id="confirm-password-field" hidden>
+          Confirm password
+          <div class="password-control">
+            <input type="password" name="confirmPassword" autocomplete="new-password" minlength="6" />
+            <button type="button" class="password-toggle" data-password-toggle>Show</button>
+          </div>
+        </label>
+        <p class="password-requirements" id="password-requirements" hidden>
+          Firebase password requirement: at least 6 characters.
+        </p>
+        <p class="password-match-message" id="password-match-message" role="status" hidden></p>
         <button class="button auth-submit" type="submit" id="auth-submit">Continue</button>
         <button class="auth-link" type="button" id="password-reset">
           Forgot your password?
