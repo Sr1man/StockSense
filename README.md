@@ -1,128 +1,158 @@
 # StockSense
 
-StockSense is an inventory decision-support platform for independent apparel
-boutiques and specialty retailers. It is designed to help retailers decide what to
-reorder, how much to purchase, which products deserve priority, how limited budgets
-change recommendations, and why a product is recommended.
+StockSense is an inventory decision-support platform for independent retailers.
 
-## Current status
+## Technology choices
 
-The landing page, Firebase email/password authentication, and Python health endpoint
-are implemented. Firestore and Cloud Storage are initialized for the browser, with
-starter security rules. Inventory data workflows and file-upload screens are not
-implemented yet.
+- HTML, CSS, and vanilla JavaScript
+- Firebase Authentication
+- Cloud Firestore
+- Python built-in `http.server`
+- Firebase Admin SDK for Python
 
-## Technologies
+Firebase Cloud Storage is not used. StockSense does not require a Storage bucket.
+CSV importing is reserved for a future phase. CSV files will be selected locally,
+sent to the Python backend, validated and processed there, and approved records
+will be saved to Cloud Firestore. Temporary browser uploads will not be stored
+in a paid file-storage service.
 
-- Python built-in `http.server` module for the backend
-- HTML for page structure
-- CSS for responsive styling
-- Vanilla JavaScript for navigation and interface behavior
-- Firebase Authentication, Cloud Firestore, and Cloud Storage
-- Firebase Admin SDK for optional server-side Firestore access
+No React, TypeScript, Node.js framework, PostgreSQL, Supabase, Django, Flask,
+Bootstrap, or Tailwind is used.
 
-No React, TypeScript, Node.js framework, PostgreSQL, Supabase, Bootstrap, or Tailwind
-is used.
+## Public Firebase configuration
 
-## Project structure
+`frontend/firebase.config.js` contains the existing public Firebase Web App
+configuration for project `stocksense-f7bc3`.
 
-```text
-StockSense/
-  frontend/
-    index.html
-    css/
-      style.css
-    js/
-      main.js
-    firebase.js
-    firebase.config.js
-    assets/
-      (reserved for images and icons)
-  backend/
-    app.py
-    firebase_service.py
-    requirements.txt
-  .env.example
-  .gitignore
-  firebase.json
-  firestore.rules
-  storage.rules
-  README.md
-```
+Browser-safe values include:
 
-## Start the frontend
+- `apiKey`
+- `authDomain`
+- `projectId`
+- `messagingSenderId`
+- `appId`
+- `measurementId`
 
-From the project root, run:
+These values identify the Firebase project. They are not service-account credentials.
+To connect another project, copy its Web App configuration from
+**Firebase Console > Project settings > Your apps > Web app** into
+`frontend/firebase.config.js`.
+
+Never place a private key or service-account JSON file in browser JavaScript or
+commit it to Git.
+
+## Firebase Console setup
+
+1. Open the existing Firebase project or select a replacement project.
+2. Under **Authentication > Sign-in method**, enable **Email/Password**.
+3. Under **Authentication > Settings > Authorized domains**, add `localhost`
+   and the deployment domain if needed.
+4. Create a Cloud Firestore database.
+5. Deploy the Firestore rules.
+
+Do not create or configure a Firebase Storage bucket for this phase.
+
+## Run the frontend
+
+From the project root:
 
 ```powershell
-python -m http.server 5500 --directory frontend
+python -m http.server 5500
 ```
 
-Then open `http://127.0.0.1:5500` in a browser.
+Open `http://127.0.0.1:5500/index.html`.
 
-## Start the Python backend
+## Run the Python backend
 
-Install its dependencies once:
+Install dependencies:
 
 ```powershell
 python -m pip install -r backend\requirements.txt
 ```
 
-From the project root, run:
+Start the server:
 
 ```powershell
 python backend\app.py
 ```
 
-The backend starts at `http://127.0.0.1:8000`. Check it at:
+Check `http://127.0.0.1:8000/health`.
 
-- `http://127.0.0.1:8000/health`
-- `http://127.0.0.1:8000/`
+The protected endpoint expects a Firebase ID token:
 
-An example health response is:
-
-```json
-{
-  "status": "ok",
-  "service": "StockSense backend",
-  "firebase_connected": false
-}
+```text
+POST /api/auth/verify
+Authorization: Bearer <Firebase ID token>
 ```
 
-Stop the backend with `Ctrl+C`.
+Missing, malformed, expired, or invalid tokens receive HTTP 401. The server never
+trusts a user ID supplied by the frontend as proof of identity.
 
-## Firebase setup
+## Python Admin SDK credentials
 
-The browser configuration in `frontend/firebase.config.js` contains public Firebase
-web-app values for the existing `stocksense-f7bc3` project. Firebase web API keys
-identify a project; they are not Admin credentials. If using another project, replace
-these values with its web-app configuration.
+Keep service-account credentials outside the Git repository. For local development:
 
-In the Firebase console:
+```powershell
+$env:FIREBASE_PROJECT_ID="stocksense-f7bc3"
+$env:GOOGLE_APPLICATION_CREDENTIALS="C:\secure\outside-the-repo\service-account.json"
+python backend\app.py
+```
 
-1. Enable **Email/Password** under Authentication > Sign-in method.
-2. Create a Cloud Firestore database and a Cloud Storage bucket.
-3. Deploy the included rules from the project root with the Firebase CLI:
+Do not commit the JSON file. In hosted environments, use Application Default
+Credentials or the platform secret manager instead.
 
-   ```powershell
-   firebase deploy --only firestore:rules,storage --project stocksense-f7bc3
-   ```
+The `.env.example` file is documentation only; the built-in server does not
+automatically load `.env`.
 
-The site supports email/password registration and login, sends verification and
-password-reset emails, and tracks sign-in state. Firestore and Storage are initialized
-but do not yet have inventory or upload workflows. The starter rules allow only a
-verified user to access their own `users/{uid}` Firestore document and
-`users/{uid}/...` Storage objects; all other paths stay denied until tenant membership
-rules are designed.
+## Firestore data structure
 
-The Python backend initializes Firebase Admin only when `FIREBASE_PROJECT_ID` or
-`GOOGLE_APPLICATION_CREDENTIALS` is set. It uses Application Default Credentials,
-including a local service-account file specified by `GOOGLE_APPLICATION_CREDENTIALS`;
-the service-account file must remain outside the repository. Production should use
-the hosting environment's identity/ADC. Set backend environment variables in the
-process environment (the `.env.example` file is a reference, not automatically loaded).
-Never put Admin credentials in browser code or commit `.env` or service-account files.
+- `users/{uid}`: profile, email, display name, business ID, creation date
+- `businesses/{businessId}`: name, type, owner, contact email, settings, creation date
+- `businesses/{businessId}/members/{uid}`: member role and join date
+- `businesses/{businessId}/products/{productId}`
+- `businesses/{businessId}/inventory/{itemId}`
+- `businesses/{businessId}/sales/{saleId}`
+- `businesses/{businessId}/suppliers/{supplierId}`
+- `businesses/{businessId}/purchaseOrders/{orderId}`
+- `businesses/{businessId}/budgets/{budgetId}`
+- `businesses/{businessId}/forecasts/{forecastId}`
+- `businesses/{businessId}/purchasingRecommendations/{recommendationId}`
 
-No privileged data API endpoints exist yet. Before adding any, verify each Firebase
-ID token on the Python server before using the Admin SDK, because Admin operations
-bypass Firestore and Storage security rules.
+Registration creates the business, owner membership, and user profile in one
+Firestore batch. Passwords are never written to Firestore.
+
+## Firestore security rules
+
+Deploy only the Firestore rules:
+
+```powershell
+firebase login
+firebase use stocksense-f7bc3
+firebase deploy --only firestore:rules --project stocksense-f7bc3
+```
+
+The rules:
+
+- Require authentication for protected data
+- Allow a user to access only their own user profile
+- Require business membership for business subcollections
+- Prevent normal updates from changing business ownership or creation dates
+- Deny unmatched paths by default
+
+For emulator testing:
+
+```powershell
+firebase emulators:start --only firestore,auth
+```
+
+## Test registration and login
+
+1. Start the frontend.
+2. Select **Get started**.
+3. Enter display name, business name, business type, email, and password.
+4. Submit and check for account-created and verification-email feedback.
+5. Open the verification email and verify the address.
+6. Use **Log in** with the same credentials.
+7. Confirm the dashboard shows the user and business profile.
+8. Log out and confirm the public page returns.
+9. Test password reset through **Forgot your password?**.

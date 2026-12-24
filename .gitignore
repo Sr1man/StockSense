@@ -7,8 +7,16 @@ venv/
 # Local environment and secrets
 .env
 .env.local
+.env.*
+!.env.example
 firebase-adminsdk*.json
 service-account*.json
+**/serviceAccount*.json
+**/*-credentials*.json
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+ui-debug.log
 
 # Editor and operating system files
 .vscode/

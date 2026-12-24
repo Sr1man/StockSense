@@ -561,6 +561,69 @@ a {
   cursor: pointer;
 }
 
+.dashboard {
+  min-height: 620px;
+  padding: 72px 0;
+}
+
+.dashboard[hidden],
+.hero[hidden],
+.platform-section[hidden],
+.about-section[hidden],
+.dashboard-card[hidden] {
+  display: none;
+}
+
+.dashboard-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.dashboard-heading h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 48px;
+}
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.dashboard-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.dashboard-card {
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-card strong {
+  margin-top: 8px;
+  font-size: 18px;
+}
+
+.dashboard-card span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.dashboard-card .auth-link {
+  justify-self: start;
+  margin: 12px 0 0;
+  padding: 0;
+  text-align: left;
+}
+
 @media (max-width: 980px) {
   .nav-container {
     grid-template-columns: 1fr auto;

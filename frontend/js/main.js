@@ -1,6 +1,8 @@
 import {
   auth,
   createAccount,
+  getBusinessProfile,
+  getUserProfile,
   logIn,
   logOut,
   resetPassword,
@@ -20,6 +22,11 @@ const passwordReset = document.querySelector("#password-reset");
 const accountStatus = document.querySelector("#account-status");
 const mobileAccountStatus = document.querySelector("#mobile-account-status");
 const signOutButtons = document.querySelectorAll("[data-auth-signout]");
+const displayNameField = document.querySelector("#display-name-field");
+const businessNameField = document.querySelector("#business-name-field");
+const businessTypeField = document.querySelector("#business-type-field");
+const publicHome = document.querySelector("#public-home");
+const dashboard = document.querySelector("#application-dashboard");
 
 document.querySelector("#current-year").textContent = new Date().getFullYear();
 
@@ -28,6 +35,19 @@ let authMode = "login";
 function showAuthMessage(message, isError = false) {
   authMessage.textContent = message;
   authMessage.classList.toggle("is-error", isError);
+}
+
+function friendlyAuthError(error) {
+  const messages = {
+    "auth/email-already-in-use": "That email address already has an account.",
+    "auth/invalid-credential": "The email or password is incorrect.",
+    "auth/invalid-email": "Enter a valid email address.",
+    "auth/weak-password": "Use a password with at least 6 characters.",
+    "auth/user-disabled": "This account has been disabled.",
+    "auth/too-many-requests": "Too many attempts. Please wait and try again.",
+    "auth/network-request-failed": "A network error occurred. Check your connection.",
+  };
+  return messages[error.code] || error.message || "The request could not be completed.";
 }
 
 function setAuthMode(mode) {
@@ -49,6 +69,11 @@ function setAuthMode(mode) {
   passwordInput.required = !isReset;
   passwordInput.hidden = isReset;
   passwordInput.closest("label").hidden = isReset;
+  displayNameField.hidden = !isRegistration;
+  businessNameField.hidden = !isRegistration;
+  businessTypeField.hidden = !isRegistration;
+  authForm.elements.displayName.required = isRegistration;
+  authForm.elements.businessName.required = isRegistration;
   passwordReset.hidden = mode !== "login";
   showAuthMessage(
     isReset
@@ -97,13 +122,16 @@ authForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const email = authForm.elements.email.value.trim();
   const password = passwordInput.value;
+  const displayName = authForm.elements.displayName.value.trim();
+  const businessName = authForm.elements.businessName.value.trim();
+  const businessType = authForm.elements.businessType.value;
 
   authSubmit.disabled = true;
   showAuthMessage("Please wait…");
 
   const action =
     authMode === "register"
-      ? createAccount(email, password).then(async (userCredential) => {
+      ? createAccount(email, password, { displayName, businessName, businessType }).then(async (userCredential) => {
           await sendVerificationEmail(userCredential.user);
           showAuthMessage("Account created. Check your email to verify your address.");
         })
@@ -117,7 +145,7 @@ authForm.addEventListener("submit", (event) => {
 
   action
     .catch((error) => {
-      showAuthMessage(error.message, true);
+      showAuthMessage(friendlyAuthError(error), true);
     })
     .finally(() => {
       authSubmit.disabled = false;
@@ -127,21 +155,67 @@ authForm.addEventListener("submit", (event) => {
 signOutButtons.forEach((button) => {
   button.addEventListener("click", () => {
     logOut().catch((error) => {
-      accountStatus.textContent = error.message;
+      accountStatus.textContent = friendlyAuthError(error);
       accountStatus.hidden = false;
     });
   });
 });
 
-watchAuthState(
-auth,
-(user) => {
+async function loadDashboard(user) {
+  document.querySelector("#dashboard-user-name").textContent =
+    user.displayName || "StockSense user";
+  document.querySelector("#dashboard-user-email").textContent = user.email || "";
+  document.querySelector("#dashboard-verification").textContent =
+    user.emailVerified ? "Verified" : "Not verified";
+
+  try {
+    const profile = await getUserProfile(user.uid);
+    if (!profile) {
+      document.querySelector("#dashboard-business-name").textContent =
+        "Profile not found";
+      return;
+    }
+    const business = await getBusinessProfile(profile.businessId);
+    document.querySelector("#dashboard-business-name").textContent =
+      business?.name || "No business selected";
+    document.querySelector("#dashboard-business-type").textContent =
+      business?.type || "";
+  } catch (error) {
+    document.querySelector("#dashboard-business-name").textContent =
+      "Unable to load business";
+  }
+}
+
+document.querySelector("#resend-verification").addEventListener("click", async (event) => {
+  if (!auth.currentUser) return;
+  event.target.disabled = true;
+  try {
+    await sendVerificationEmail(auth.currentUser);
+    document.querySelector("#dashboard-verification").textContent =
+      "Verification email sent";
+  } catch (error) {
+    document.querySelector("#dashboard-verification").textContent =
+      friendlyAuthError(error);
+  } finally {
+    event.target.disabled = false;
+  }
+});
+
+watchAuthState(auth, (user) => {
   document.querySelectorAll("[data-auth-mode]").forEach((button) => {
     button.hidden = Boolean(user);
   });
   signOutButtons.forEach((button) => {
     button.hidden = !user;
   });
+  publicHome.hidden = Boolean(user);
+  dashboard.hidden = !user;
+  document.querySelector("#platform").hidden = Boolean(user);
+  document.querySelector("#about").hidden = Boolean(user);
+
+  if (user) {
+    loadDashboard(user);
+  }
 
   const status = user
     ? `${user.email}${user.emailVerified ? "" : " · email not verified"}`

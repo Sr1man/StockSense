@@ -65,7 +65,35 @@
     </header>
 
     <main id="top">
-      <section class="hero">
+      <section class="dashboard" id="application-dashboard" hidden>
+        <div class="container">
+          <div class="dashboard-heading">
+            <div>
+              <p class="eyebrow">Authenticated dashboard</p>
+              <h1>StockSense</h1>
+            </div>
+            <button class="text-button" type="button" data-auth-signout>Sign out</button>
+          </div>
+          <div class="dashboard-cards">
+            <article class="dashboard-card">
+              <p class="preview-label">Signed in as</p>
+              <strong id="dashboard-user-name">Loading…</strong>
+              <span id="dashboard-user-email"></span>
+            </article>
+            <article class="dashboard-card">
+              <p class="preview-label">Business</p>
+              <strong id="dashboard-business-name">Loading…</strong>
+              <span id="dashboard-business-type"></span>
+            </article>
+            <article class="dashboard-card">
+              <p class="preview-label">Email verification</p>
+              <strong id="dashboard-verification">Checking…</strong>
+              <button class="auth-link" type="button" id="resend-verification">Resend verification email</button>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="hero" id="public-home">
         <div class="container hero-grid">
           <div class="hero-copy">
             <p class="eyebrow">Inventory decision support</p>
@@ -218,6 +246,33 @@
         <p class="auth-message" id="auth-message" role="status" aria-live="polite">
           Use your email address and password to continue.
         </p>
+        <label id="display-name-field" hidden>
+          Display name
+          <input
+            type="text"
+            name="displayName"
+            autocomplete="name"
+            placeholder="Jordan Lee"
+          />
+        </label>
+        <label id="business-name-field" hidden>
+          Business name
+          <input
+            type="text"
+            name="businessName"
+            autocomplete="organization"
+            placeholder="Example Boutique"
+          />
+        </label>
+        <label id="business-type-field" hidden>
+          Business type
+          <select name="businessType">
+            <option value="Apparel boutique">Apparel boutique</option>
+            <option value="Specialty retail">Specialty retail</option>
+            <option value="Home goods">Home goods</option>
+            <option value="Other independent retail">Other independent retail</option>
+          </select>
+        </label>
         <label>
           Email address
           <input
